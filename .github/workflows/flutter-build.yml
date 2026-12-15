@@ -474,10 +474,8 @@ jobs:
 
       - name: Sign rustdesk files
         if: false
-        run: |
-          pip install -r .github/requirements/sign-files.txt
-          python res/job.py ...
-
+        run: ...
+          
       - name: Verify Windows Flutter version
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true'
         shell: powershell
@@ -607,10 +605,8 @@ jobs:
 
       - name: Sign rustdesk self-extracted file
         if: false
-        run: |
-          pip install -r .github/requirements/sign-files.txt
-          python res/job.py ...      
-
+        run: ...
+          
       - name: Upload signed Windows Flutter EXE
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true' && env.SIGN_BASE_URL != '-2'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -782,10 +778,8 @@ jobs:
 
       - name: Sign rustdesk files
         if: false
-        run: |
-          pip install -r .github/requirements/sign-files.txt
-          python res/job.py ...
-             
+        run: ...
+                       
       - name: Verify Windows Sciter version
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true'
         shell: powershell
@@ -842,11 +836,8 @@ jobs:
 
       - name: Sign rustdesk self-extracted file
         if: false
-        run: |
-          pip install -r .github/requirements/sign-files.txt
-          python res/job.py ...
-
-
+        run: ...
+          
       - name: Upload signed Windows Sciter EXE
         if: env.UPLOAD_ARTIFACT == 'true' && env.PUBLISH_UPDATE_METADATA == 'true' && env.SIGN_BASE_URL != '-2'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
