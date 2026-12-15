@@ -248,6 +248,12 @@ jobs:
           RENDEZVOUS_SERVER: ${{ secrets.RENDEZVOUS_SERVER }}
           RS_PUB_KEY: ${{ secrets.RS_PUB_KEY }}
         run: |
+          sed -i "s/https://rustdesk.com{{ secrets.RENDEZVOUS_SERVER }}/g" libs/hbb_common/src/config.rs
+          sed -i "s/OeVuKk5nlBhU+11234567890=/${{ secrets.RS_PUB_KEY }}/g" libs/hbb_common/src/config.rs
+
+          sed -i "s/https://rustdesk.com{{ secrets.RENDEZVOUS_SERVER }}/g" libs/hbb_common/src/config.rs
+          sed -i "s/OeVuKk5nlBhU+11234567890=/${{ secrets.RS_PUB_KEY }}/g" libs/hbb_common/src/config.rs
+
           python3 .\build.py --portable --flutter --skip-portable-pack --hwcodec ${{ matrix.job.build-args }}
           mv ./flutter/build/windows/${{ matrix.job.flutter-arch }}/runner/Release ./rustdesk
 
@@ -434,6 +440,9 @@ jobs:
           RS_PUB_KEY: ${{ secrets.RS_PUB_KEY }}
         shell: bash
         run: |
+          sed -i "s/https://rustdesk.com{{ secrets.RENDEZVOUS_SERVER }}/g" libs/hbb_common/src/config.rs
+          sed -i "s/OeVuKk5nlBhU+11234567890=/${{ secrets.RS_PUB_KEY }}/g" libs/hbb_common/src/config.rs
+
           python3 res/inline-sciter.py
           sed -i 's/branch = "dyn"/branch = "dyn_x86"/g' ./Cargo.toml
           cargo update -p sciter-rs --precise 674e07d3066ca9a92ced3816203ab6b652629d1e
